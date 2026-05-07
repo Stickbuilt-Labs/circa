@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id             String   @id
+  authProviderId String?  @unique
+  email          String?
+  displayName    String
+  handle         String   @unique
+  avatarUrl      String?
+  joinedLabel    String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  posts Post[]
+  likes Like[]
+
+  @@map("profiles")
+}
+
+model Post {
+  id          String   @id
+  ownerId     String
+  title       String
+  type        String
+  description String
+  address     String
+  location    String?
+  lat         Float?
+  lng         Float?
+  displayTime String
+  host        String
+  price       String?
+  rateAmount  String?
+  rateDetail  String?
+  phone       String?
+  email       String?
+  chat        String?
+  status      String   @default("active")
+  expiresAt   DateTime?
+  archivedAt  DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  owner  Profile     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  images PostImage[]
+  likes  Like[]
+
+  @@index([type])
+  @@index([ownerId])
+  @@index([status])
+  @@index([createdAt])
+  @@index([expiresAt])
+  @@index([lat, lng])
+  @@map("posts")
+}
+
+model PostImage {
+  id        String   @id
+  postId    String
+  url       String
+  storagePath String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([postId])
+  @@map("post_images")
+}
+
+model Like {
+  id          String   @id
+  profileId   String
+  postId      String
+  statusLabel String
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  post    Post    @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([profileId, postId])
+  @@index([profileId, isActive])
+  @@map("likes")
+}

@@ -1,0 +1,33 @@
+{
+  "name": "circa-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "dotenv -e .env.local -e .env -- tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "dotenv -e .env.local -e .env -- node dist/index.js",
+    "test": "dotenv -e .env.test -e .env.local -e .env -- node --test --import tsx test/*.test.ts",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "dotenv -e .env.local -e .env -- prisma migrate deploy",
+    "prisma:dev": "dotenv -e .env.local -e .env -- prisma migrate dev",
+    "seed": "dotenv -e .env.local -e .env -- tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^10.0.2",
+    "@prisma/client": "^6.2.1",
+    "dotenv": "^16.4.7",
+    "fastify": "^5.2.1",
+    "firebase-admin": "^13.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "dotenv-cli": "^8.0.0",
+    "prisma": "^6.2.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  }
+}
